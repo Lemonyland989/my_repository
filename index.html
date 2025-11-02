@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 基础样式设置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121a2e;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(43, 55, 88, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(43, 55, 88, 0.1) 0%, transparent 50%);
+            color: #e2e8f0;
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+
+        /* 毛玻璃效果基础类 */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        /* 导航栏样式 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 0 5%;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #4fd1c5;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: #4fd1c5;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #4fd1c5, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 英雄区样式 */
+        #hero {
+            min-height: calc(100vh - 70px);
+            padding: 5% 10%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5rem;
+        }
+
+        @media (max-width: 768px) {
+            #hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+                padding: 10% 5%;
+            }
+        }
+
+        .avatar-container {
+            position: relative;
+        }
+
+        .avatar {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(79, 209, 197, 0.2);
+            box-shadow: 0 0 30px rgba(79, 209, 197, 0.15);
+        }
+
+        .avatar-glow {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(79, 209, 197, 0.3) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero-text {
+            max-width: 600px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.3s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #e2e8f0, #4fd1c5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #a0aec0;
+            margin-bottom: 2rem;
+        }
+
+        /* 项目区样式 */
+        #projects {
+            padding: 8rem 10% 5rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #4fd1c5, #6366f1);
+            border-radius: 2px;
+        }
+
+        .projects-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .project-card {
+            width: 100%;
+            max-width: 800px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.2);
+        }
+
+        .video-container {
+            position: relative;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: #e2e8f0;
+        }
+
+        .project-desc {
+            color: #a0aec0;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-link {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(90deg, #4fd1c5, #6366f1);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: transform 0.2s ease;
+        }
+
+        .project-link:hover {
+            transform: translateY(-2px);
+        }
+
+        /* 联系区样式 */
+        #contact {
+            padding: 8rem 10% 5rem;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 600px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(79, 209, 197, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4fd1c5;
+            font-size: 1.2rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-info p {
+            color: #a0aec0;
+        }
+
+        /* 页脚样式 */
+        footer {
+            padding: 2rem 10%;
+            text-align: center;
+            color: #a0aec0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 5rem;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1.5rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .avatar {
+                width: 200px;
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .project-card {
+                width: 100%;
+            }
+            
+            #projects, #contact {
+                padding: 5rem 5% 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="glass">
+        <div class="logo">Lemonyland的个人小站</div>
+        <ul class="nav-links">
+            <li><a href="#hero">首页</a></li>
+            <li><a href="#projects">项目</a></li>
+            <li><a href="#contact">联系</a></li>
+        </ul>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section id="hero">
+        <div class="avatar-container">
+            <div class="avatar-glow"></div>
+            <img src="https://avatars.githubusercontent.com/u/175309000?s=400&u=11f609f6bac36a88107c57c88ef1e571a776f33f&v=4" alt="Lemonyland的头像" class="avatar">
+        </div>
+        <div class="hero-text">
+            <h1>Lemonyland</h1>
+            <p>一个对AI与编程充满好奇的探索者，热衷于从生活需求出发开发实用性项目、将AI与应用方面领域实现结合。</p>
+        </div>
+    </section>
+
+    <!-- 项目展示区（单视频版本） -->
+    <section id="projects">
+        <h2 class="section-title">我的项目</h2>
+        <div class="projects-container">
+            <!-- 仅保留一个项目卡片 -->
+            <div class="project-card glass">
+                <div class="video-container">
+                    <iframe src="https://player.bilibili.com/player.html?aid=936564370&cid=511032181&fnval=80" allowfullscreen sandbox = "allow-top-navigation allow-same-origin allow-forms allow-scripts" autoplay></iframe>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">4k模拟器（进行中）</h3>
+                    <p class="project-desc">基于osu!/Malody等开发的轻量4k音游模拟器（上述视频为Malody游玩实例界面，即参考灵感之一）</p>
+                    <a href="#" class="project-link">查看项目 <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系区 -->
+    <section id="contact">
+        <h2 class="section-title">找到我</h2>
+        <div class="contact-container">
+            <div class="contact-item glass">
+                <div class="contact-icon">
+                    <i class="fab fa-qq"></i>
+                </div>
+                <div class="contact-info">
+                    <h3>QQ</h3>
+                    <p>1464912799</p>
+                </div>
+            </div>
+            
+            <div class="contact-item glass">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="contact-info">
+                    <h3>邮箱</h3>
+                    <p>1464912799@qq.com</p>
+                </div>
+            </div>
+            
+            <div class="contact-item glass">
+                <div class="contact-icon">
+                    <i class="fab fa-github"></i>
+                </div>
+                <div class="contact-info">
+                    <h3>GitHub</h3>
+                    <p>https://github.com/Lemonyland989</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2024 星辰Sea. 由AI驱动。</p>
+    </footer>
+
+    <script>
+        // 页面加载完成后的动画效果
+        document.addEventListener('DOMContentLoaded', () => {
+            // 导航栏滚动效果
+            const nav = document.querySelector('nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.style.background = 'rgba(18, 26, 46, 0.8)';
+                    nav.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    nav.style.background = 'rgba(255, 255, 255, 0.05)';
+                    nav.style.boxShadow = '0 8px 32px 0 rgba(31, 38, 135, 0.1)';
+                }
+            });
+
+            // 为项目卡片添加进入动画
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            projectCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+
+            // 为联系项添加进入动画
+            const contactItems = document.querySelectorAll('.contact-item');
+            contactItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateX(-30px)';
+                item.style.transition = `opacity 0.5s ease ${index * 0.15}s, transform 0.5s ease ${index * 0.15}s`;
+            });
+
+            const contactObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        contactItems.forEach(item => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateX(0)';
+                        });
+                        contactObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            contactObserver.observe(document.querySelector('#contact'));
+        });
+    </script>
+</body>
+</html>
